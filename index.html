@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Step 1 - Phone</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Enter your country and phone number</h2>
+    <form id="phoneForm">
+      <input type="text" id="country" placeholder="+961" required>
+      <input type="text" id="phone" placeholder="70123456" required>
+      <button type="submit">Next</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("phoneForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      const country = document.getElementById("country").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      localStorage.setItem("fullNumber", country + phone);
+      window.location.href = "send.html";
+    });
+  </script>
+</body>
+</html>
